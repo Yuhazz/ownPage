@@ -21,7 +21,9 @@ export default function Work() {
         <ProjectCard project={t.work.items.find((item) => item.type === 'internship')} t={t} />
       </Section>
       <Section id="work" label={t.work.projectTitle} title={t.work.projectTitle}>
-        <ProjectCard project={t.work.items.find((item) => item.type === 'project')} t={t} />
+        {t.work.items.filter((item) => item.type === 'project').map((project) => (
+          <ProjectCard key={project.id} project={project} t={t} />
+        ))}
       </Section>
     </>
   )
@@ -101,7 +103,7 @@ function ProjectCard({ project, t }) {
             )}
             {project.demoHref && (
               <a className="text-button project-demo-link" href={project.demoHref} target="_blank" rel="noreferrer">
-                {project.type === 'internship' ? t.work.live : t.work.demo} <External className="icon small" />
+                {project.id === 'power-material-review' ? t.work.live : t.work.demo} <External className="icon small" />
               </a>
             )}
           </footer>

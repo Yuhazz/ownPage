@@ -17,7 +17,7 @@ const zh = {
   meta: {
     title: '张雨豪 · 后端开发 / AI 应用 · 2027 届秋招',
     description:
-      '张雨豪，武汉大学计算机技术硕士（2027 届），求职方向为后端开发与 AI 应用开发。项目：GoFun 高并发票务系统（订单消费 366+ tx/s）、光缆工艺报告审查智能体（600+ 测试案例 TOP 10 召回率 87%）。',
+      '张雨豪，武汉大学计算机技术硕士（2027 届），求职方向为后端开发与 AI 应用开发。经历包括长飞标书审核应用、国网湖北电科院电力物资智能审查平台和 GoFun 高并发票务系统。',
     keywords: '张雨豪,后端开发,Go,AI 应用开发,RAG,Agent,武汉大学,2027届秋招,个人主页',
   },
   nav: {
@@ -48,13 +48,6 @@ const zh = {
     phoneActionLabel: '复制手机号',
     githubActionLabel: '打开 GitHub 主页',
     copied: '复制成功',
-    campusLabel: '校园经历',
-    campus: [
-      '安徽大学英语社副社长',
-      '安徽大学校园歌手大赛 · 院第四名',
-    ],
-    interestLabel: '兴趣爱好',
-        interests: ['音乐', '乒乓球', '游戏', '美剧'],
     internshipLabel: '实习经历',
     internship: {
       date: '2026.05 — 2026.08',
@@ -62,7 +55,7 @@ const zh = {
       role: 'AI 应用开发实习生',
     },
     projectsLabel: '项目经历',
-    projects: ['GoFun 活动票务与抢票系统', 'SimpCode · 内网小模型 Coding Assistant'],
+    projects: ['电力物资智能审查平台', 'GoFun 高并发活动票务系统'],
   },
   hero: {
     ariaLabel: '个人概述',
@@ -86,8 +79,8 @@ const zh = {
     proficientLabel: '熟练',
     familiarLabel: '了解',
     groups: [
-      { title: '编程语言', items: ['Go', 'Python'], familiar: ['Java', 'C / C++'] },
-      { title: '开发框架', items: ['Gin', 'GORM', 'FastAPI', 'LangChain'] },
+      { title: '编程语言', items: ['Go', 'Python'] },
+      { title: '开发框架', items: ['Gin', 'GORM', 'FastAPI'] },
       { title: '数据库与中间件', items: ['Redis', 'MySQL', 'RabbitMQ'], familiar: ['PostgreSQL', 'pgvector'] },
       {
         title: 'AI 应用开发',
@@ -95,12 +88,12 @@ const zh = {
           'RAG',
           'Agent / Workflow',
           'Function Calling',
-          'Reranker',
-          'MinerU',
+          'MCP',
+          'Prompt Engineering',
         ],
       },
-      { title: '系统与工程化', items: ['Git', 'Linux', 'Docker', 'Prometheus'] },
-      { title: '网络基础', items: ['TCP/IP', 'HTTP', 'HTTPS', 'DNS'] },
+      { title: '网络基础', items: ['TCP/IP', 'UDP', 'HTTP / HTTPS', 'FTP'] },
+      { title: '英语能力', items: ['CET-4 608', 'CET-6 514'] },
     ],
   },
   work: {
@@ -108,7 +101,7 @@ const zh = {
     title: '项目展示',
     internshipTitle: '实习经历',
     projectTitle: '项目经历',
-    intro: '两个项目分别对应后端与 AI 应用方向：一个高并发票务下单系统，一个工程文档审查智能体。',
+    intro: '三段核心经历：长飞标书审核应用、国网湖北电科院电力物资智能审查平台和 GoFun 高并发活动票务系统。',
     selectLabel: '选择项目',
     whyLabel: '为什么做',
     stackWhyLabel: '技术选型',
@@ -121,13 +114,53 @@ const zh = {
     live: '在线体验',
     items: [
       {
+        id: 'bid-review',
+        type: 'internship',
+        title: '长飞光纤光缆 · 标书审核应用',
+        summary: '面向投标部实际标书复核流程，逐条核验招标要求与投标响应，提供证据回溯、缺陷识别和审查报告。',
+        background: '2026.05 — 2026.08，长飞光纤光缆股份有限公司 AI 应用开发实习。针对人工审查耗时、要求与响应内容容易疏漏的问题，参与建设从文档解析到报告生成的智能审查系统。',
+        stackWhy: '保留招投标书的章节、页码与原文片段，关联招标要求、投标证据和审查结论；结合 BM25 与向量混合检索、RRF 融合、重排序和引用校验完成证据匹配，并通过 OpenTelemetry Trace 串联审查各阶段。',
+        stack: ['文档解析', 'BM25', '向量检索', 'RRF', 'Reranker', 'RAG', 'OpenTelemetry'],
+        outcomes: [
+          { value: '90.4%', note: '证据召回率 Recall@10（200+ 条评测）' },
+          { value: '86.25%', note: '缺陷检出率（69 / 80）' },
+        ],
+        href: null,
+        demoHref: null,
+        details: [
+          { title: '结构化抽取与可追溯审查', body: '负责招标书、投标书的信息抽取，保留章节、页码和原文片段，建立招标要求、投标片段与审查结论的关联，支持逐条核验和来源回溯。' },
+          { title: '评测与检索优化', body: '基于人工确认的 10 份招投标书，构建 80 条缺陷评测和 200+ 条召回评测；参与 BM25 与向量混合检索、RRF 融合、重排序及引用校验优化，取得 90.4% Recall@10 和 86.25% 缺陷检出率。' },
+          { title: '调用链追踪', body: '通过 OpenTelemetry 实现审查 Trace，记录模型调用上下文、耗时和结果，串联要求规划、证据检索与模型判断，支持结论追溯及异常定位。' },
+        ],
+      },
+      {
+        id: 'power-material-review',
+        type: 'project',
+        title: '国网湖北电科院 · 电力物资智能审查平台',
+        summary: '覆盖干式变压器、油浸式变压器、电缆和配电箱等十余类物资标准，实现检测报告全流程智能审查。',
+        background: '2025.10 — 2026.05，担任开发负责人。平台已投入真实检测报告审查场景，完成签章完整性检查、检测项抽取、标准证据检索、参数一致性核验和结果生成，并持续根据异常案例优化。',
+        stackWhy: '使用 Python / FastAPI 搭建审查服务，PostgreSQL + pgvector 存储结构化条款和向量，Redis 支撑任务状态；以 MinerU 解析标准文档，结合 Dense 检索、全文检索、候选融合与 Reranker 精排，并以 Agent 补充检索和定位表格。',
+        stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'Workflow', 'RAG', 'Agent'],
+        outcomes: [
+          { value: '87%', note: 'TOP 10 召回率（600+ 测试案例）' },
+          { value: '100%', note: '报告审查完成率（50 份真实报告）' },
+        ],
+        href: null,
+        demoHref: 'https://rag-audit-platform.app.workbuddy.host/',
+        details: [
+          { title: '标准知识库与检索', body: '使用 MinerU 结构化解析国标、行标和企业标准，保留章节及表格元数据；结合 Dense 检索、全文检索、候选融合与 Reranker 精排，在 600+ 测试案例上达到 87% 的 TOP 10 召回率。' },
+          { title: 'Agentic 审查与工具优化', body: '将固定工作流改造为可自主读取原文、补充检索和定位表格的审查 Agent，使复杂场景审查准确性提升约 15%。row_filter 工具平均减少 2.25 次/Case 的 search/read 调用（32.1%）；按关键词截取候选上下文，使首轮上下文输入减少 63%。' },
+          { title: '长任务可靠性', body: '通过 Checkpoint、Case 级状态记录和失败重试实现断点恢复。完成 50 份真实检测报告、2500+ 审查项的连续运行验证，报告完成率 100%，单份报告平均约 12 分钟。' },
+        ],
+      },
+      {
         id: 'gofun',
         type: 'project',
-        title: 'GoFun 活动票务与抢票系统',
+        title: 'GoFun · 高并发活动票务系统',
         summary:
           '面向活动票务与限时抢票场景，支持库存票与选座票两种模式，覆盖主办方经营分析、活动审批和系统运行监控。',
         background:
-          '个人项目，独立设计并实现。目标是完整落地一条高并发下单链路：大量请求在短时间内争抢同一票档库存，并在同一条链路上同时满足吞吐、不超卖与不丢单三项约束。',
+          '2026.03 — 2026.05，个人项目，独立设计并实现。围绕订单、库存、支付与消息链路构建完整交易闭环，处理限时抢票场景中的吞吐、超卖与丢单问题。',
         stackWhy:
           '服务端采用 Go，并发模型简单、部署依赖少，适合 IO 密集的下单服务；Web 层使用 Gin，中间件即可覆盖鉴权、限流与日志需求。库存预扣通过 Redis + Lua 实现原子扣减，在入口层拦截大部分并发；订单与 Outbox 消息在同一 MySQL 事务中落库，保证写入一致；下单峰值由 RabbitMQ 异步削峰，消费端完成最终扣减确认。监控接入 Prometheus，采集接口延迟、事务耗时、连接池占用与 MQ 积压，作为压测调优的依据。',
         stack: ['Go', 'Gin', 'GORM', 'MySQL', 'Redis', 'RabbitMQ', 'Prometheus'],
@@ -152,41 +185,6 @@ const zh = {
           },
         ],
       },
-      {
-        id: '光缆工艺报告审查智能体',
-        type: 'internship',
-        title: '光缆工艺报告审查智能体',
-        summary: '基于 RAG 与大模型的工程文档审查智能体，实现光缆工艺报告的自动化审查。',
-        background:
-          '实习项目。人工审查一份光缆工艺报告，需逐条比对国标、行标与企业内部标准，耗时长且容易漏项。项目将“条款检索”与“逐项判定”两个环节自动化，人工仅承担最终复核。',
-        stackWhy:
-          '文档解析与向量检索依赖 Python 生态，服务通过 FastAPI 提供接口；条款的结构化字段与向量统一存入 PostgreSQL + pgvector，检索与条件过滤在一次查询中完成，无需额外维护独立的向量库；Redis 用于缓存中间结果与会话状态。针对 Dense 检索中正确条款排名靠后的问题，在召回后增加一层 Reranker 精排；针对复杂条款单轮判定不稳定的问题，将固定工作流改为可自主补充检索、定位表格的审查 Agent。',
-        stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'Workflow', 'RAG', 'Agent'],
-        outcomes: [
-          { value: '87%', note: 'TOP 10 召回率（600+ 测试案例）' },
-          { value: '100%', note: '报告审查完成率（50 份真实报告）' },
-        ],
-        href: null,
-        demoHref: 'https://rag-audit-platform.app.workbuddy.host/',
-        details: [
-          {
-            title: '知识库与检索链路',
-            body: '使用 MinerU 对国标、行标及企业标准做结构化解析，完成章节、表格等内容的结构化切分与元数据保留；结合 Dense 检索、全文检索、候选融合与 Reranker 精排，在 600+ 测试案例上达到 87% 的 TOP 10 召回率。',
-          },
-          {
-            title: '固定工作流到 Agentic 审查',
-            body: '针对复杂标准场景下单轮判定不稳定的问题，引入审查 Agent，实现自主读取原文、补充检索与表格定位，在表格取值、单位换算、适用条件等场景的审查准确性提升约 15%。',
-          },
-          {
-            title: 'Agent 工具优化与可靠性',
-            body: '设计 row_filter 工具按参数精确匹配目标表格行，平均减少 search / read 工具调用 2.25 次/用例（32.1%）；针对候选 Chunk 过长的问题改为按关键词位置截取局部上下文，首轮候选上下文平均压缩 63%。通过 Checkpoint 持久化、用例级状态记录与失败重试实现断点恢复，异常后仅继续执行未完成项。',
-          },
-          {
-            title: '连续运行验证',
-            body: '设计并完成 50 份真实检测报告、2500+ 审查项的连续运行验证：报告审查完成率 100%，单份报告平均耗时约 12 分钟。',
-          },
-        ],
-      },
     ],
   },
   footer: {
@@ -199,7 +197,7 @@ const en = {
   meta: {
     title: 'Yuhao Zhang · Backend / AI Application · 2027 Graduate',
     description:
-      'Yuhao Zhang, MSc candidate in Computer Technology at Wuhan University (2027 cohort), seeking backend and AI application roles. Projects: GoFun high-concurrency ticketing system (366+ tx/s) and an optical cable report review agent (87% recall@10 over 600+ test cases).',
+      'Yuhao Zhang, MSc candidate in Computer Technology at Wuhan University (2027 cohort). Experience: YOFC bid review application, State Grid Hubei power material review platform, and GoFun high-concurrency ticketing system.',
     keywords: 'Yuhao Zhang,backend engineer,Go,AI engineering,RAG,Agent,Wuhan University,portfolio',
   },
   nav: {
@@ -230,13 +228,6 @@ const en = {
     phoneActionLabel: 'Copy phone number',
     githubActionLabel: 'Open GitHub profile',
     copied: 'Copied',
-    campusLabel: 'Campus',
-    campus: [
-      'Vice president, English Club, Anhui University',
-      'Campus singing contest at Anhui University',
-    ],
-    interestLabel: 'Interests',
-        interests: ['Music', 'Table tennis', 'Games', 'US TV series'],
     internshipLabel: 'Internship',
     internship: {
       date: '2026.05 — 2026.08',
@@ -244,7 +235,7 @@ const en = {
       role: 'AI Application Development Intern',
     },
     projectsLabel: 'Projects',
-    projects: ['GoFun Ticketing & Flash-Sale System', 'SimpCode · Internal small-model coding assistant'],
+    projects: ['Power Material Review Platform', 'GoFun High-Concurrency Ticketing'],
   },
   hero: {
     ariaLabel: 'Overview',
@@ -268,8 +259,8 @@ const en = {
     proficientLabel: 'Proficient',
     familiarLabel: 'Familiar',
     groups: [
-      { title: 'Languages', items: ['Go', 'Python'], familiar: ['Java', 'C / C++'] },
-      { title: 'Development frameworks', items: ['Gin', 'GORM', 'FastAPI', 'LangChain'] },
+      { title: 'Languages', items: ['Go', 'Python'] },
+      { title: 'Development frameworks', items: ['Gin', 'GORM', 'FastAPI'] },
       { title: 'Databases & middleware', items: ['Redis', 'MySQL', 'RabbitMQ'], familiar: ['PostgreSQL', 'pgvector'] },
       {
         title: 'AI application development',
@@ -277,12 +268,12 @@ const en = {
           'RAG',
           'Agent / Workflow',
           'Function Calling',
-          'Reranker',
-          'MinerU',
+          'MCP',
+          'Prompt Engineering',
         ],
       },
-      { title: 'Systems & engineering', items: ['Git', 'Linux', 'Docker', 'Prometheus'] },
-      { title: 'Networking', items: ['TCP/IP', 'HTTP', 'HTTPS', 'DNS'] },
+      { title: 'Networking', items: ['TCP/IP', 'UDP', 'HTTP / HTTPS', 'FTP'] },
+      { title: 'English', items: ['CET-4 608', 'CET-6 514'] },
     ],
   },
   work: {
@@ -291,7 +282,7 @@ const en = {
     internshipTitle: 'Internship experience',
     projectTitle: 'Project experience',
     intro:
-      'Two projects, one on the backend side and one on the AI application side: a high-concurrency ticketing system and an engineering document review agent.',
+      'Three core experiences: YOFC bid review, the State Grid Hubei power material review platform, and GoFun high-concurrency ticketing.',
     selectLabel: 'Choose a project',
     whyLabel: 'Why',
     stackWhyLabel: 'Stack rationale',
@@ -304,13 +295,53 @@ const en = {
     live: 'Try it live',
     items: [
       {
+        id: 'bid-review',
+        type: 'internship',
+        title: 'YOFC · Bid Review Application',
+        summary: 'A bid review system used by the tendering team to verify requirements against responses, trace evidence, detect defects, and generate reports.',
+        background: 'May–August 2026, AI Application Development Intern at YOFC. Helped build an intelligent review flow from document parsing through report generation to reduce time and omissions in manual bid reviews.',
+        stackWhy: 'Preserved chapter, page and source excerpts when extracting tender and bid documents, linking requirements, evidence and findings. Matched evidence with BM25 and vector hybrid retrieval, RRF fusion, reranking and citation checks; traced review stages with OpenTelemetry.',
+        stack: ['Document parsing', 'BM25', 'Vector search', 'RRF', 'Reranker', 'RAG', 'OpenTelemetry'],
+        outcomes: [
+          { value: '90.4%', note: 'evidence Recall@10 (200+ evaluations)' },
+          { value: '86.25%', note: 'defect detection (69 / 80)' },
+        ],
+        href: null,
+        demoHref: null,
+        details: [
+          { title: 'Structured extraction and traceability', body: 'Extracted structured information from tender and bid documents while preserving chapter, page and source text, linking requirements, bid excerpts and findings for item-by-item review.' },
+          { title: 'Evaluation and retrieval', body: 'Built an 80-case defect set and 200+ retrieval cases from 10 manually confirmed document pairs. Helped tune hybrid retrieval, RRF fusion, reranking and citation checks, reaching 90.4% Recall@10 and 86.25% defect detection.' },
+          { title: 'Traceability', body: 'Implemented OpenTelemetry traces across requirement planning, evidence retrieval and model decisions, recording context, latency and results for auditing and debugging.' },
+        ],
+      },
+      {
+        id: 'power-material-review',
+        type: 'project',
+        title: 'State Grid Hubei · Power Material Review Platform',
+        summary: 'Automated inspection report review across more than ten material categories, including dry and oil transformers, cables and distribution boxes.',
+        background: 'October 2025–May 2026, development lead. Deployed for real inspection report reviews, covering seal completeness, test item extraction, standards evidence retrieval, parameter checks and result generation.',
+        stackWhy: 'Built the review service with Python and FastAPI, storing structured clauses and vectors in PostgreSQL + pgvector and task state in Redis. MinerU parsed standards, while dense and full-text search, candidate fusion and reranking retrieved evidence. An agent performs follow-up retrieval and table lookup.',
+        stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'Workflow', 'RAG', 'Agent'],
+        outcomes: [
+          { value: '87%', note: 'recall@10 across 600+ test cases' },
+          { value: '100%', note: 'report completion (50 real reports)' },
+        ],
+        href: null,
+        demoHref: 'https://rag-audit-platform.app.workbuddy.host/',
+        details: [
+          { title: 'Standards and retrieval', body: 'Parsed national, industry and enterprise standards with MinerU, retaining chapter and table metadata. Dense and full-text retrieval, candidate fusion and a reranker reached 87% recall@10 across 600+ test cases.' },
+          { title: 'Agent and tool optimization', body: 'Converted the fixed workflow into an agent that reads source text, retrieves more evidence and locates tables; accuracy improved about 15% on complex cases. row_filter cut search/read calls by 2.25 per case (32.1%), and keyword-based excerpts reduced first-round context by 63%.' },
+          { title: 'Long-running reliability', body: 'Checkpoints, per-case status and retries enable resuming unfinished review items. A continuous run over 50 real reports and 2500+ items completed 100% of reports, averaging about 12 minutes each.' },
+        ],
+      },
+      {
         id: 'gofun',
         type: 'project',
-        title: 'GoFun Ticketing & Flash-Sale System',
+        title: 'GoFun · High-Concurrency Ticketing System',
         summary:
           'A ticketing system for events and flash sales supporting both stock-based and seat-selection modes, with organizer analytics, event approval and runtime monitoring.',
         background:
-          'A solo project, designed and implemented independently. The goal was to build a complete high-concurrency ordering path: many requests competing for the same ticket-tier stock in a short window, with throughput, no-oversell and no-lost-order guarantees required on that single path.',
+          'March–May 2026, independently designed and built this personal project. The order, inventory, payment and messaging paths form a complete transaction flow designed for flash-sale throughput and stock consistency.',
         stackWhy:
           'The service is written in Go: a straightforward concurrency model and few deployment dependencies suit an IO-heavy ordering service, while Gin covers the web layer and its middleware handles auth, rate limiting and logging. Stock pre-deduction is an atomic Redis + Lua operation that absorbs most of the concurrency; orders and Outbox messages are written in a single MySQL transaction to keep the two consistent; RabbitMQ buffers the ordering peak and the consumer side confirms the final deduction. Prometheus collects endpoint latency, transaction time, connection pool usage and MQ backlog as the basis for load-test tuning.',
         stack: ['Go', 'Gin', 'GORM', 'MySQL', 'Redis', 'RabbitMQ', 'Prometheus'],
@@ -332,42 +363,6 @@ const en = {
           {
             title: 'Load testing & optimization',
             body: 'Prometheus monitored endpoint latency, transaction time, connection pools and MQ backlog. Layered load tests located hot stock rows and connection contention; I split single-tier stock into multiple buckets, tuned consumer concurrency, split HTTP and worker database pools, and added a short-TTL cache for the event catalog.',
-          },
-        ],
-      },
-      {
-        id: 'optical-cable-review-agent',
-        type: 'internship',
-        title: 'Optical Cable Process Report Review Agent',
-        summary:
-          'A RAG + LLM agent that automates the compliance review of optical cable process reports against industry standards.',
-        background:
-          'An internship project. Reviewing one optical cable process report by hand means checking it clause by clause against national, industry and internal standards, which is slow and easy to miss items. The project automates the two most mechanical steps — retrieving the relevant clause and judging each item — leaving the final sign-off to a human reviewer.',
-        stackWhy:
-          'Document parsing and vector retrieval rely on the Python ecosystem, with FastAPI exposing the service. Structured clause fields and embeddings live together in PostgreSQL + pgvector, so retrieval and filtering happen in a single query with no separate vector store to maintain; Redis caches intermediate results and session state. Because correct clauses rank low in dense retrieval results, a reranker was added after recall; because single-pass judgments were unstable on complex clauses, the fixed workflow became an agent able to retrieve again and locate tables on its own.',
-        stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Redis', 'Workflow', 'RAG', 'Agent'],
-        outcomes: [
-          { value: '87%', note: 'recall@10 across 600+ test cases' },
-          { value: '100%', note: 'report completion rate (50 real reports)' },
-        ],
-        href: null,
-        demoHref: 'https://rag-audit-platform.app.workbuddy.host/',
-        details: [
-          {
-            title: 'Knowledge base & retrieval',
-            body: 'MinerU parsed national, industry and enterprise standards into structured chapters and tables with preserved metadata. Dense retrieval, full-text search, candidate fusion and a reranker together reached 87% recall@10 on 600+ test cases.',
-          },
-          {
-            title: 'From fixed workflow to agentic review',
-            body: 'Single-pass LLM judgments were unstable on complex clauses, so I introduced a review agent that reads source text autonomously, runs follow-up retrieval and locates tables precisely — about 15% better accuracy on table lookups, unit conversions and applicability conditions.',
-          },
-          {
-            title: 'Tool design & reliability',
-            body: 'A row_filter tool matches target table rows by parameters, cutting search / read calls by 2.25 per case on average (32.1%). Long candidates are truncated around keyword positions instead of being read whole, compressing first-round context by 63%. Checkpoint persistence, per-case state recording and retry logic let a run resume and process only unfinished items.',
-          },
-          {
-            title: 'Continuous run validation',
-            body: 'Designed and ran a continuous validation over 50 real inspection reports and 2500+ review items: 100% report completion, averaging about 12 minutes per report.',
           },
         ],
       },

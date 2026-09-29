@@ -47,25 +47,6 @@ export default function ProfileHead() {
             ))}
           </ol>
 
-          <div className="profile-meta-grid">
-            <div className="profile-aside">
-              <p className="profile-aside-label">{t.head.campusLabel}</p>
-              <ul className="profile-aside-list">
-                {t.head.campus.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="profile-aside">
-              <p className="profile-aside-label">{t.head.interestLabel}</p>
-              <ul className="profile-aside-tags">
-                {t.head.interests.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </div>
 
         <div className="profile-side">
